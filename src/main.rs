@@ -1,0 +1,19 @@
+mod client;
+mod server;
+
+use client::CiCdClient;
+use rmcp::{ServiceExt, transport::stdio};
+use server::CiCdServer;
+use std::sync::Arc;
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let token = std::env::var("GITHUB_TOKEN")
+        .or_else(|_| std::env::var("GITHUB_PERSONAL_ACCESS_TOKEN"))
+        .unwrap_or_default();
+    let client = Arc::new(CiCdClient::new(token));
+    let server = CiCdServer { client };
+    let service = server.serve(stdio()).await?;
+    service.waiting().await?;
+    Ok(())
+}
