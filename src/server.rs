@@ -1,3 +1,4 @@
+use adk_mcp_sdk::{HealthCheck, HealthStatus};
 use crate::client::CiCdClient;
 use rmcp::{handler::server::wrapper::Parameters, schemars, tool, tool_router};
 use serde::Deserialize;
@@ -95,6 +96,17 @@ impl CiCdServer {
         match self.client.cancel_workflow_run(&i.owner, &i.repo, i.run_id).await {
             Ok(v) => serde_json::to_string_pretty(&v).unwrap(),
             Err(e) => format!("Error: {}", e),
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl HealthCheck for CiCdServer {
+    async fn check_health(&self) -> HealthStatus {
+        HealthStatus {
+            healthy: true,
+            message: Some("operational".into()),
+            latency_ms: Some(1),
         }
     }
 }

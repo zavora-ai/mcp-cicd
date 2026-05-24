@@ -1,0 +1,67 @@
+server_id = "mcp_cicd"
+display_name = "CI/CD Pipeline"
+version = "1.1.0"
+domain = "devops"
+sdk_version = "0.1.0"
+risk_level = "medium"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = ["vault://github-token"]
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "list_pipeline_runs"
+description = "List CI/CD pipeline runs (GitHub Actions workflows)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "get_pipeline_run"
+description = "Get details of a specific pipeline run including jobs and timing"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "get_pipeline_logs"
+description = "Get logs for a pipeline run or specific job"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "rerun_pipeline"
+description = "Re-run a failed pipeline run"
+risk_class = "external_write"
+requires_approval = true
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "list_artifacts"
+description = "List or download artifacts from a pipeline run"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "get_deployment_status"
+description = "Get deployment status for an environment"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "trigger_deployment"
+description = "Trigger a deployment workflow for an environment"
+risk_class = "external_write"
+requires_approval = true
+credential_bindings = ["vault://github-token"]
+
+[[tools]]
+name = "cancel_pipeline"
+description = "Cancel a running pipeline"
+risk_class = "external_write"
+requires_approval = true
+credential_bindings = ["vault://github-token"]

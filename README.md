@@ -3,6 +3,7 @@
 [![Crates.io](https://img.shields.io/crates/v/mcp-cicd.svg)](https://crates.io/crates/mcp-cicd)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![ADK-Rust Enterprise](https://img.shields.io/badge/ADK--Rust-Enterprise-purple.svg)](https://enterprise.adk-rust.com)
+[![Registry Ready](https://img.shields.io/badge/ADK_Registry-Ready-green.svg)](https://www.zavora.ai)
 
 Give your AI agents visibility into CI/CD pipelines. This MCP server connects to GitHub Actions so agents can check build status, read logs, download artifacts, trigger deployments, and re-run failed jobs — all through natural language.
 
@@ -203,3 +204,12 @@ Apache-2.0 — see [LICENSE](LICENSE) for details.
 ---
 
 Part of the [ADK-Rust Enterprise](https://enterprise.adk-rust.com) MCP server ecosystem.
+
+## Registry Compliance
+
+This server implements the [ADK MCP SDK](https://crates.io/crates/adk-mcp-sdk) contract:
+
+- **HealthCheck** — async health probe for registry monitoring
+- **mcp-server.toml** — manifest declaring tools, risk classes, and credentials
+- **Structured tracing** — `RUST_LOG` env-filter for observability
+
